@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="courseAnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.education.controller.CoursePageController">
+   <children>
+      <VBox fx:id="courseContainer" prefHeight="400.0" prefWidth="600.0" spacing="5.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
+         <children>
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="25.0" prefWidth="125.0" text="Course ID">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets right="20.0" />
+                     </HBox.margin>
+                  </Label>
+                  <TextField fx:id="txtCourseID" alignment="CENTER" style="-fx-border-color: black; -fx-border-radius: 20; -fx-background-radius: 20;" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <Label alignment="CENTER" prefHeight="25.0" prefWidth="127.0" text="Name">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets right="20.0" />
+                     </HBox.margin>
+                  </Label>
+                  <TextField fx:id="txtName" alignment="CENTER" prefHeight="25.0" prefWidth="239.0" style="-fx-background-radius: 20; -fx-border-color: black; -fx-border-radius: 20;">
+                     <font>
+                        <Font size="15.0" />
+                     </font></TextField>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <Label alignment="CENTER" prefHeight="25.0" prefWidth="127.0" text="Duration">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets right="20.0" />
+                     </HBox.margin>
+                  </Label>
+                  <TextField fx:id="txtDuration" alignment="CENTER" prefHeight="25.0" prefWidth="181.0" style="-fx-border-color: black; -fx-border-radius: 20; -fx-background-radius: 20;" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" layoutX="40.0" layoutY="55.0">
+               <children>
+                  <Label alignment="CENTER" prefHeight="25.0" prefWidth="129.0" text="Semesters">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets right="20.0" />
+                     </HBox.margin>
+                  </Label>
+                  <TextField fx:id="txtSemesters" alignment="CENTER" prefHeight="25.0" prefWidth="181.0" style="-fx-border-color: black; -fx-background-radius: 20; -fx-border-radius: 20;" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <Label alignment="CENTER" prefHeight="25.0" prefWidth="132.0" text="Department ">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets right="20.0" />
+                     </HBox.margin>
+                  </Label>
+                  <ChoiceBox fx:id="cbDepartID" prefWidth="150.0" />
+               </children>
+            </HBox>
+            <HBox prefHeight="28.0" prefWidth="540.0">
+               <children>
+                  <Label alignment="CENTER" prefHeight="27.0" prefWidth="125.0" text="Fee">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets right="25.0" />
+                     </HBox.margin>
+                  </Label>
+                  <TextField fx:id="txtFee" prefHeight="28.0" prefWidth="160.0" promptText="Rs" style="-fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: black;" />
+               </children>
+            </HBox>
+            <TableView fx:id="tblCourses" onMouseClicked="#onClickTable" prefHeight="210.0" prefWidth="540.0" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="colID" prefWidth="75.0" text="ID" />
+                <TableColumn fx:id="colName" prefWidth="129.99996948242188" text="Name" />
+                  <TableColumn fx:id="colDuration" prefWidth="103.33331298828125" text="Duration" />
+                  <TableColumn fx:id="colSemesters" prefWidth="66.66668701171875" text="Semesters" />
+                  <TableColumn fx:id="colDepartID" prefWidth="75.3333740234375" text="Depart ID" />
+                  <TableColumn fx:id="colFee" prefWidth="87.33331298828125" text="Fee" />
+              </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+            <HBox alignment="CENTER" spacing="100.0">
+               <children>
+                  <Button fx:id="btnSave" alignment="CENTER" mnemonicParsing="false" onAction="#handleSave" text="Save" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnUpdate" alignment="CENTER" mnemonicParsing="false" onAction="#handleUpdate" text="Update" />
+                  <Button fx:id="btnDelete" alignment="CENTER" mnemonicParsing="false" onAction="#handleDelete" text="Delete" />
+                  <Button fx:id="btnSearch" alignment="CENTER" mnemonicParsing="false" onAction="#handleSearch" text="Search" />
+               </children>
+               <padding>
+                  <Insets left="20.0" right="20.0" />
+               </padding>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+         </padding>
+      </VBox>
+      <VBox prefHeight="50.0" prefWidth="600.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #ffeb3b;">
+               <children>
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="49.0" prefWidth="600.0" text="Manage Courses" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font name="System Italic" size="18.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
